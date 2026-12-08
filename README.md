@@ -81,6 +81,12 @@ You usually know when something feels off, even when you don't have the domain v
 git clone https://github.com/wanchenxing/deblur.git ~/.claude/skills/deblur
 ```
 
+**Antigravity**
+
+```bash
+git clone https://github.com/wanchenxing/deblur.git ~/.gemini/config/skills/deblur
+```
+
 **Codex**
 
 ```bash
@@ -91,7 +97,7 @@ Other agents that support Agent Skills can load the same folder from their own s
 
 ## Usage
 
-Type `/deblur` (in Codex, `$deblur`) followed by your request, or run it alone to work on your previous message. The skill is manual-only, so it never interrupts a request you didn't ask it to check.
+Type `/deblur` (in Codex, `$deblur`) followed by your request, or run it alone to work on your previous message. Your agent can also call it on its own when a request leans on a feeling, like "cleaner" or "feels off," and acting on it would mean guessing. Requests that are already concrete go straight through.
 
 ## License
 

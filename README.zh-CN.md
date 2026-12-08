@@ -83,6 +83,12 @@
 git clone https://github.com/wanchenxing/deblur.git ~/.claude/skills/deblur
 ```
 
+**Antigravity**
+
+```bash
+git clone https://github.com/wanchenxing/deblur.git ~/.gemini/config/skills/deblur
+```
+
 **Codex**
 
 ```bash
@@ -93,7 +99,7 @@ git clone https://github.com/wanchenxing/deblur.git ~/.agents/skills/deblur
 
 ## 使用
 
-输入 `/deblur`（Codex 里是 `$deblur`），后面接上你的要求；也可以只输入 `/deblur`，它会处理你的上一条消息。这个 Skill 只在手动调用时运行，不会打断你没让它检查的请求。
+输入 `/deblur`（Codex 里是 `$deblur`），后面接上你的要求；也可以只输入 `/deblur`，它会处理你的上一条消息。你没有手动调用时，如果某个要求靠一种感觉撑着，比如“干净一点”“感觉不对”，照着做就得靠猜，Agent 也会自己调用它；已经说得很具体的要求不会被拦下。
 
 `SKILL.md` 用英文写成，但会用你提问时的语言回复。
 

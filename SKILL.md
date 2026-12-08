@@ -1,7 +1,6 @@
 ---
 name: deblur
-description: Manual-only (/deblur or $deblur). Makes your agent's guesses visible in plain language before building—translating vague feelings, adjectives, or rough drafts into concrete, verifiable actions grounded in the current workspace.
-disable-model-invocation: true
+description: Use when a request leans on a feeling or adjective ("cleaner", "feels off", "more like a game") and acting on it would mean guessing what to change, or when the user invokes /deblur or $deblur. Makes the agent's guesses visible in plain language before building, turning them into concrete, verifiable actions grounded in the current workspace. Skip requests that are already concrete.
 ---
 
 # deblur: Turn adjectives into verbs
@@ -10,7 +9,7 @@ Humans think in adjectives. Agents execute verbs. Whenever a user gives a vague 
 
 The user's own hunch works the same way: feeling that something is off is a real signal, but the cause or fix they suggest is still a hypothesis to test against the actual material.
 
-Run only when explicitly invoked. If invoked with no arguments, deblur the user's previous message. Always respond in the user's language, in a natural conversational tone (never print the section headings below).
+Use it when invoked by name, or on your own when a request leans on a feeling or adjective and acting on it would mean guessing what to change. Skip requests that are already concrete. If invoked with no arguments, deblur the user's previous message. Always respond in the user's language, in a natural conversational tone (never print the section headings below).
 
 ## How to work
 
