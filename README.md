@@ -24,30 +24,36 @@ You usually know when something feels off, even when you don't have the domain v
 
 ## What it looks like
 
-### 1. Coding: making guesses visible + catching a hidden conflict
+### 1. Coding: catching a silent mismatch before any code is written
 
-> **You:** `/deblur make the battle screen feel more like a game`
+> **You:** `/deblur signing up feels annoying—too many steps, maybe?`
 
-`deblur` reads your battle code and assets first, then replies:
+`deblur` walks through the signup flow in the code, then replies:
 
-> Your turn loop already works, so the missing *"game feel"* here is **hit feedback**, not deeper mechanics. I translated this into visual feedback on each attack—tell me if you actually wanted deeper turn strategy instead.
+> It's only three screens, so the step count probably isn't it. Here's what a new user actually goes through: a form with 9 required fields, then a "check your inbox" screen that blocks everything until they click the email link, and only then the app.
 >
-> One catch in the current build: enemy turns resolve in one batch and HP drops all at once at the end. For step-by-step playback, I assumed HP should drop on each individual hit.
+> My best guess is the form: I'd cut it to email and password, and ask for the rest later, once they're using the app. If it's something else in that flow, just say which part.
+>
+> *(followed by a short task block for trimming the form)*
+
+> **You:** Oh—it's the email thing. I don't mind the form, but I can't even look around until I go dig through my inbox.
+
+> Got it: new users should land in the app right after signing up, and confirming their email becomes something they can do later. One catch: inviting teammates currently assumes a verified email, so that one action needs to stay locked until they confirm.
 >
 > ```markdown
-> Goal: Give every attack immediate visual feedback instead of silent HP updates.
+> Goal: New users enter the app immediately after signup; email confirmation no longer blocks access.
 >
 > Actions:
-> 1. In `BattleScene.tsx`, trigger a 150ms white flash and 4px horizontal shake on the hit target callback (hit feedback).
-> 2. Spawn floating damage numbers above the target that fade out over 500ms; scale crits to 1.3x in red.
-> 3. Play enemy actions sequentially with a 400ms interval and deduct HP at each hit trigger.
+> 1. In `signup.ts`, after creating the account, sign the user in and redirect to the dashboard instead of the "check your inbox" screen.
+> 2. Show a dismissible banner in the app: "Confirm your email to invite teammates," with a resend link.
+> 3. Keep the invite-teammates action disabled until the email is verified, with a tooltip explaining why.
 >
 > Verify:
-> - Run a battle and confirm flash, shake, and damage numbers fire together on hit.
-> - Confirm enemy turns play step by step and HP drops per hit, not in a single batch.
+> - Sign up with a new address: you land on the dashboard without opening your inbox.
+> - The banner appears, and inviting teammates stays locked until you click the email link.
 > ```
 >
-> Does this match what you meant? Run it now, or keep the prompt for another session?
+> Run it now, or keep the prompt for another session?
 
 ### 2. Beyond coding: testing the user's diagnosis when context lives outside the files
 
