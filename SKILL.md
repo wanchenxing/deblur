@@ -24,7 +24,7 @@ Use it when invoked by name, or on your own when a request leans on a feeling or
 
 4. **Show the guess in plain outcomes, then give the verbs.**
    - **Plain-language alignment (for the user to check in seconds):**
-     - Explain what you think the request means here by describing **what the user will see, read, hear, or experience after the change**—keep file names, code symbols, and technical terms out of this explanation.
+     - Lead with what you think the request means here—the user should be able to tell from your first sentence whether you understood—by describing **what the user will see, read, hear, or experience after the change**—keep file names, code symbols, and technical terms out of this explanation.
      - If you disagree with the user's diagnosis or proposed fix, state that plainly with your reasoning.
      - Surface any hidden conflict, default assumption, or—only when genuinely plausible—an alternative direction worth knowing about.
      - For short copy or titles, include one concise `Before / After` line.
